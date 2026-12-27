@@ -1,0 +1,12 @@
+{
+  "name": "todo-list",
+  "private": true,
+  "description": "Root wrapper so hosts (Railway/Railpack) can build and run the app in taskboard/",
+  "scripts": {
+    "build": "cd taskboard && npm ci --include=dev && npm run build",
+    "start": "node taskboard/server/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
