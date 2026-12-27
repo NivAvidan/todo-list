@@ -5,6 +5,7 @@ import { defaultFilters } from '../lib/filters.js';
 function fallback() {
   return {
     activeContext: 'business',
+    view: 'list',
     filters: { business: defaultFilters(), personal: defaultFilters() },
   };
 }
@@ -24,6 +25,7 @@ export function useUiState() {
     // Merge with defaults so missing fields from older data don't break the filters.
     return {
       ...value,
+      view: value.view === 'board' ? 'board' : 'list',
       filters: {
         business: { ...defaultFilters(), ...value.filters.business },
         personal: { ...defaultFilters(), ...value.filters.personal },
@@ -36,6 +38,8 @@ export function useUiState() {
   }, [ui]);
 
   const setActiveContext = useCallback((ctx) => setUi((u) => ({ ...u, activeContext: ctx })), []);
+
+  const setView = useCallback((view) => setUi((u) => ({ ...u, view })), []);
 
   const setFilters = useCallback(
     (patch) =>
@@ -54,7 +58,9 @@ export function useUiState() {
   return {
     activeContext: ui.activeContext,
     filters: ui.filters[ui.activeContext],
+    view: ui.view,
     setActiveContext,
+    setView,
     setFilters,
     resetFilters,
   };

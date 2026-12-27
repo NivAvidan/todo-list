@@ -44,7 +44,7 @@ function MultiSelect({ label, options, selected, onChange }) {
   );
 }
 
-export default function FilterBar({ filters, onChange }) {
+export default function FilterBar({ filters, onChange, children }) {
   return (
     <div className="filters">
       <label className="search">
@@ -78,6 +78,7 @@ export default function FilterBar({ filters, onChange }) {
           ))}
         </select>
       </label>
+      {children}
     </div>
   );
 }
